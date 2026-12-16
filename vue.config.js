@@ -10,7 +10,7 @@ module.exports = defineConfig({
       },
     },
   },
-  publicPath: process.env.NODE_ENV === "production" ? "/DIDADIDA_vue/" : "/",
+  // publicPath: process.env.NODE_ENV === "production" ? "/DIDADIDA_vue/" : "/",
 
   // publicPath: process.env.NODE_ENV === 'production'
   // ? '/chd103/g4/DIDA/'
