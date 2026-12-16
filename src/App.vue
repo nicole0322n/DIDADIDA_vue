@@ -15,16 +15,17 @@
       $store.state.chooseFrontBack
     "
   ></wave>
-  <helper
+  <!-- 暫時關閉小幫手，中央氣象API已改 -->
+  <!-- <helper
     v-if="
       !$route.meta.hideApp &&
       $store.state.chooseFrontBack &&
       $route.path !== '/path'
     "
-  ></helper>
+  ></helper> -->
   <login v-if="!$route.meta.hideApp && $store.state.chooseFrontBack"></login>
 
-  <!-- 
+  <!--
   <nav>
     <router-link to="/?aa=123">Home</router-link> |
     <router-link to="/about">About</router-link>
@@ -135,7 +136,7 @@ export default {
       console.log("login");
       // https://tibamef2e.com/cgd103/g1/api/getProducts.php?order=prod_name&limit=9&page=1
       fetch(
-        "https://tibamef2e.com/cgd103/g1/api/getProducts.php?order=prod_name&limit=9&page=1"
+        "https://tibamef2e.com/cgd103/g1/api/getProducts.php?order=prod_name&limit=9&page=1",
       )
         .then((res) => res.json())
         .then((json) => console.log(json));
@@ -160,7 +161,7 @@ export default {
             mem_account: "charmy101@gmail.com",
             mem_psw: "charmy101",
           }),
-        }
+        },
       )
         .then((res) => res.json())
         .then((json) => console.log(json));
