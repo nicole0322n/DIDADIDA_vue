@@ -1,4 +1,4 @@
-const { defineConfig } = require('@vue/cli-service')
+const { defineConfig } = require("@vue/cli-service");
 module.exports = defineConfig({
   transpileDependencies: true,
   css: {
@@ -6,10 +6,12 @@ module.exports = defineConfig({
       scss: {
         additionalData: `
         @import "~@/assets/scss/style.scss";
-        `
+        `,
       },
-    }
+    },
   },
+  publicPath: process.env.NODE_ENV === "production" ? "/DIDADIDA_vue" : "/",
+
   // publicPath: process.env.NODE_ENV === 'production'
   // ? '/chd103/g4/DIDA/'
   // : '/',
@@ -19,5 +21,4 @@ module.exports = defineConfig({
   // ? '/chd103/g4/'
   // : '/',
   // outputDir: 'DIDA'
-
-})
+});
