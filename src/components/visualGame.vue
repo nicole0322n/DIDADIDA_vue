@@ -83,7 +83,7 @@ body {
 }
 
 .wrapper {
-  // height: 80vh;
+  height: 70vh;
   // background-image: url("https://churaumi.okinawa/userfiles/images/area/kuroshio/media-03.jpg");
   // background-size: cover;
   position: relative;

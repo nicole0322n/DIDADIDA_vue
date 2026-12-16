@@ -5,9 +5,9 @@
         <th v-for="title in priceTitle">{{ $t(title.name) }}</th>
       </tr>
       <tr v-for="ticket in ticket">
-        <td>{{ $t(ticket.tic_name) }}</td>
-        <td>NT {{ $t(ticket.tic_price) }}</td>
-        <td>{{ $t(ticket.tic_info) }}</td>
+        <td>{{ $t(ticket.name) }}</td>
+        <td>{{ ticket.price }}</td>
+        <td>{{ $t(ticket.info) }}</td>
       </tr>
       <tr>
         <td colspan="3">※{{ $t("未滿4歲且有家長陪同的幼童可免費入場") }}</td>
@@ -22,35 +22,34 @@ export default {
     return {
       priceTitle: [{ name: "票種" }, { name: "價格" }, { name: "適用對象" }],
       ticket: [
-        // { name: "一般票", price: "NT 500", object: "限18歲(含)以上成人使用" },
-        // {
-        //   name: "學生票",
-        //   price: "NT 300",
-        //   object: "限12歲(含)以上持學生證之學生適用",
-        // },
-        // {
-        //   name: "孩童票",
-        //   price: "NT 200",
-        //   object: "限4歲(含)以上及未滿12歲兒童適用",
-        // },
-        // {
-        //   name: "愛心票",
-        //   price: "NT 200",
-        //   object:
-        //     "限持有身心障礙證明者、身心障礙者的1位陪同者、孕婦、滿65歲以上長者適用",
-        // },
-        // { name: "團體票", price: "NT 350", object: "15人以上適用" },
+        { name: "成人票", price: "NT 500", info: "限18歲(含)以上成人使用" },
+        {
+          name: "學生票",
+          price: "NT 300",
+          info: "限12歲(含)以上持學生證之學生適用",
+        },
+        {
+          name: "兒童票",
+          price: "NT 200",
+          info: "限4歲(含)以上及未滿12歲兒童適用",
+        },
+        {
+          name: "愛心票",
+          price: "NT 200",
+          info: "限持有身心障礙證明者、身心障礙者的1位陪同者、孕婦、滿65歲以上長者適用",
+        },
+        { name: "團體票", price: "NT 350", info: "15人以上適用" },
       ],
     };
   },
   mounted() {
-    fetch(`${this.$store.state.APIurl}ticketMg.php`)
-      .then(function (response) {
-        return response.json();
-      })
-      .then((data) => {
-        this.ticket = data.filter((item) => item.tick_state == "1");
-      });
+    // fetch(`${this.$store.state.APIurl}ticketMg.php`)
+    //   .then(function (response) {
+    //     return response.json();
+    //   })
+    //   .then((data) => {
+    //     this.ticket = data.filter((item) => item.tick_state == "1");
+    //   });
   },
 };
 </script>

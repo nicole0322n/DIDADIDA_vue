@@ -127,20 +127,23 @@
           </template>
         </h3Title>
         <div class="product">
-          <div class="item" v-for="(i, index) in products" :key="index">
+          <div class="item" v-for="(i, index) in prodHomeSlice" :key="index">
             <div class="image">
               <router-link to="/product">
-                <img :src="i.src" alt=""
-              /></router-link>
+                <img
+                  :src="`${$store.state.chooseImgSrc}all_images/product/${i.prod_img}`"
+                  alt=""
+                />
+              </router-link>
             </div>
             <div class="content">
               <div class="nub">0{{ index + 1 }}</div>
 
               <router-link to="/product">
-                <h4>{{ i.name }}</h4>
-                <div class="text">{{ i.text }}</div>
+                <h4>{{ i.prod_name }}</h4>
+                <div class="text">{{ i.prod_info }}</div>
               </router-link>
-              <span>NT$ {{ i.price }}</span>
+              <span>NT$ {{ i.prod_price }}</span>
             </div>
 
             <div class="paopao">
@@ -166,7 +169,7 @@
         >
 
         <!-- 活動倒數 ------------------------------------------ -->
-        <h3Title>
+        <h3Title v-if="activeAll.length > 0">
           <template v-slot:h3>
             <h3>{{ $t("活動倒數") }}</h3>
           </template>
@@ -197,7 +200,7 @@
           </div>
         </div>
 
-        <!-- 視覺互動 ------------------------------------------ -->
+        <!-- 視覺互動 -------------------------------------------->
 
         <div class="game">
           <visual></visual>
@@ -234,8 +237,6 @@ import blingText from "../components/blingText.vue";
 import ticketPrice from "../components/ticketPrice.vue";
 import paoPao from "../components/paoPao.vue";
 import paoPao_n from "../components/paoPao_normal.vue";
-import axios from "axios";
-// import carousel from 'vue-owl-carousel';
 
 export default {
   name: "HomeView",
@@ -246,32 +247,32 @@ export default {
       animationDuration: 4200,
       value: 0,
       lightChang: 0,
-      products: [
-        {
-          src: require("../assets/images/index_p1.png"),
-          alt: "index_image1",
-          nub: "01",
-          name: "海豚娃娃",
-          text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-          price: "NT 500",
-        },
-        {
-          src: require("../assets/images/index_p2.png"),
-          alt: "index_image2",
-          nub: "02",
-          name: "海豚抱枕",
-          text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-          price: "NT 300",
-        },
-        {
-          src: require("../assets/images/index_p3.png"),
-          alt: "index_image3",
-          nub: "03",
-          name: "人魚吊飾",
-          text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-          price: "NT 200",
-        },
-      ],
+      // products: [
+      //   {
+      //     src: require("../assets/images/index_p1.png"),
+      //     alt: "index_image1",
+      //     nub: "01",
+      //     name: "海豚娃娃",
+      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
+      //     price: "NT 500",
+      //   },
+      //   {
+      //     src: require("../assets/images/index_p2.png"),
+      //     alt: "index_image2",
+      //     nub: "02",
+      //     name: "海豚抱枕",
+      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
+      //     price: "NT 300",
+      //   },
+      //   {
+      //     src: require("../assets/images/index_p3.png"),
+      //     alt: "index_image3",
+      //     nub: "03",
+      //     name: "人魚吊飾",
+      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
+      //     price: "NT 200",
+      //   },
+      // ],
       car: [
         {
           name: "自行開車",
@@ -310,7 +311,6 @@ export default {
       })
       .then((data) => {
         const currentDate = new Date();
-        // console.log(data);
         for (let i = 0; i < data.length; i++) {
           const ticDate = new Date(data[i].tic_date);
           if (
@@ -331,15 +331,14 @@ export default {
       this.resetVisual = true;
     }, this.animationDuration + 300);
 
-    // banner接後台
-    fetch(`${this.$store.state.APIurl}homePicMg.php`)
+    // banner接後台 -> 改讀靜態 JSON
+    // fetch(`${this.$store.state.APIurl}homePicMg.php`)
+    fetch(`${process.env.BASE_URL}mock/homePicMg.json`)
       .then(function (response) {
-        // console.log(response);
         return response.json();
       })
 
       .then((myJson) => {
-        // console.log(myJson);
         for (let i = 0; i < myJson.length; i++) {
           myJson[
             i
@@ -347,17 +346,18 @@ export default {
           // :src="`${this.$store.state.chooseImgSrc}/all_images/product/${selectedProduct.prod_img}`
           myJson[i].isDis = true;
         }
-        // console.log(myJson);
         this.bannerAll = myJson;
       });
 
-    fetch(`${this.$store.state.APIurl}prodHome.php`)
+    // 熱賣商品 -> 改讀靜態 JSON
+    // fetch(`${this.$store.state.APIurl}prodHome.php`)
+    fetch(`${process.env.BASE_URL}mock/homeProd.json`)
       .then(function (response) {
         return response.json();
       })
       .then((myJson) => {
         // Log the entire response for debugging
-        //console.log(myJson);
+        console.log("prodHome", myJson);
 
         // Extract SPECICFIC three items ( through indexes) from myJson
         this.prodHomeSlice = myJson.slice(6, 9);
@@ -369,7 +369,6 @@ export default {
     // active接後台
     fetch(`${this.$store.state.APIurl}activeSelectFront.php`)
       .then(function (response) {
-        //console.log(response);
         return response.json();
       })
 
