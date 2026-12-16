@@ -5,11 +5,6 @@ const publicURL =
     ? ""
     : "https://tibamef2e.com/chd103/g4/";
 
-// const publicpath =
-//   process.env.NODE_ENV === "development"
-//     ? "http://localhost/musesmuseum/server/php/"
-//     : "https://tibamef2e.com/chd103/g1/phps/";
-
 const publicpath =
   process.env.NODE_ENV === "development"
     ? "http://localhost:8080/dida_project/server/php/"
@@ -35,7 +30,7 @@ export default createStore({
     userName: "",
     shoppingCart: [], // 存儲購物車中的商品
     showCartPopup: false, // 控制购物车弹出窗口的显示状态
-    chooseImgSrc: publicURL,
+    chooseImgSrc: process.env.BASE_URL,
     favoList: [],
     ticketList: [],
     totalScorePoint: 0,
