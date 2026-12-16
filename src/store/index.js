@@ -7,12 +7,12 @@ const publicURL =
 
 // const publicpath =
 //   process.env.NODE_ENV === "development"
-//     ? "http://localhost/musesmuseum/public/phps/"
+//     ? "http://localhost/musesmuseum/server/php/"
 //     : "https://tibamef2e.com/chd103/g1/phps/";
 
 const publicpath =
   process.env.NODE_ENV === "development"
-    ? "http://localhost:8080/dida_project/public/php/"
+    ? "http://localhost:8080/dida_project/server/php/"
     : "https://tibamef2e.com/chd103/g4/php/";
 
 // const imgpublicpath =
@@ -33,7 +33,7 @@ export default createStore({
     mem_account: "charmy101@gmail.com",
     mem_psw: "charmy101",
     userName: "",
-    shoppingCart: [],  // 存儲購物車中的商品
+    shoppingCart: [], // 存儲購物車中的商品
     showCartPopup: false, // 控制购物车弹出窗口的显示状态
     chooseImgSrc: publicURL,
     favoList: [],
@@ -57,9 +57,10 @@ export default createStore({
       return (state.totalScorePoint =
         state.quizScore + state.labaScore + state.totalScorePoint);
     },
-    cartItemCount: (state) => state.shoppingCart.length,   // 返回購物車中的數量
+    cartItemCount: (state) => state.shoppingCart.length, // 返回購物車中的數量
   },
-  mutations: {   // 用來更改state中的數據的方法
+  mutations: {
+    // 用來更改state中的數據的方法
     setUserName(state, userName) {
       state.userName = userName;
     },
@@ -81,13 +82,15 @@ export default createStore({
         this.toggleCartPopup();
       }, 500); // 500毫秒（1秒）后关闭
     },
-    addToCart(state, product) {   // state為目前狀態，product是要加入的商品
+    addToCart(state, product) {
+      // state為目前狀態，product是要加入的商品
       state.shoppingCart.push(product);
     },
   },
-  actions: {   // Actions 發出 commit 呼叫 Mutations
+  actions: {
+    // Actions 發出 commit 呼叫 Mutations
     addProductToCart({ commit }, product) {
-      commit('addToCart', product);
+      commit("addToCart", product);
     },
   },
   modules: {},

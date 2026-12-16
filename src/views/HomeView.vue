@@ -357,7 +357,7 @@ export default {
       })
       .then((myJson) => {
         // Log the entire response for debugging
-        console.log("prodHome", myJson);
+        // console.log("prodHome", myJson);
 
         // Extract SPECICFIC three items ( through indexes) from myJson
         this.prodHomeSlice = myJson.slice(6, 9);

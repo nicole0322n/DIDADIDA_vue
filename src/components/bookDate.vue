@@ -93,7 +93,7 @@ export default {
   },
   mounted() {
     fetch(`${this.$store.state.APIurl}closeDateSelect.php`)
-      // fetch("http://localhost/dida_project/public/php/closeDateSelect.php")
+      // fetch("http://localhost/dida_project/server/php/closeDateSelect.php")
       .then(function (response) {
         return response.json();
       })
@@ -109,7 +109,7 @@ export default {
         console.log(this.disabledDateRanges);
       });
     fetch(`${this.$store.state.APIurl}ticketMg.php`)
-      // fetch("http://localhost/dida_project/public/php/ticketMg.php") //第一步
+      // fetch("http://localhost/dida_project/server/php/ticketMg.php") //第一步
       // fetch(`${this.$store.state.APIurl}helperMg.php`)
       //this.$store.state.APIurl
       .then(function (response) {
@@ -205,7 +205,7 @@ export default {
                   //     tickDate: "2023.08.31",
                   //     tickPrice: "250",
                   console.log(
-                    this.optionDetailArr[i][this.optionDetailArr[i].length - 2]
+                    this.optionDetailArr[i][this.optionDetailArr[i].length - 2],
                   );
 
                   this.$store.state.ticketList.push({

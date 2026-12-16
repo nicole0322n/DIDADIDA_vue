@@ -124,13 +124,13 @@ export default {
   },
   created() {},
   mounted() {
-    // fetch("http://localhost/dida_project/public/php/helperMg.php").then(
+    // fetch("http://localhost/dida_project/server/php/helperMg.php").then(
     //   async (rsp) => {
     //     this.helperText = await rsp.json();
     //   }
     // );
     fetch(`${this.$store.state.APIurl}helperMg.php`)
-      // fetch("http://localhost/dida_project/public/php/helperMg.php")
+      // fetch("http://localhost/dida_project/server/php/helperMg.php")
       .then(function (response) {
         return response.json();
       })
@@ -143,7 +143,7 @@ export default {
         this.visitors = myJson[2].smart_ans;
       });
     fetch(`${this.$store.state.APIurl}helperCloseDaySelect.php`)
-      // fetch("http://localhost/dida_project/public/php/helperMg.php")
+      // fetch("http://localhost/dida_project/server/php/helperMg.php")
       .then(function (response) {
         return response.json();
       })
@@ -168,7 +168,7 @@ export default {
         this.closedtime = resDate;
       });
     fetch(
-      "https://opendata.cwb.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=CWB-AA300EC1-31BA-465E-B669-6CA2C320A195"
+      "https://opendata.cwb.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=CWB-AA300EC1-31BA-465E-B669-6CA2C320A195",
     )
       .then(function (response) {
         return response.json();
@@ -176,7 +176,7 @@ export default {
       .then((myJson) => {
         console.log(
           myJson.records.location[13].weatherElement[1].time[2].parameter
-            .parameterName
+            .parameterName,
         );
         this.weatherPop =
           myJson.records.location[13].weatherElement[1].time[2].parameter.parameterName;

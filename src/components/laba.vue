@@ -3,8 +3,8 @@
     <div class="containerPic" v-if="this.$store.state.questionPic">
       <img
         class="questionMark"
-        :src="`${this.$store.state.chooseImgSrc}/all_images/laba/question_mark.jpg`" 
-        alt="" 
+        :src="`${this.$store.state.chooseImgSrc}/all_images/laba/question_mark.jpg`"
+        alt=""
       />
     </div>
 
@@ -377,7 +377,7 @@ export default {
   },
   mounted() {
     fetch(`${this.$store.state.APIurl}labaSelect.php`)
-      // fetch("http://localhost/dida_project/public/php/labaSelect.php")
+      // fetch("http://localhost/dida_project/server/php/labaSelect.php")
       .then(function (response) {
         return response.json();
       })
@@ -389,10 +389,11 @@ export default {
         // 複製圖片路徑到 labaPicALL 中，重複三次
         for (let i = 0; i < 3; i++) {
           this.labaPicALL = this.labaPicALL.concat(
-            myJson.map((item) =>
-              // require(`../../public/all_images/laba/${item.game_img}`)
-              `${this.$store.state.chooseImgSrc}/all_images/laba/${item.game_img}`
-            )
+            myJson.map(
+              (item) =>
+                // require(`../../public/all_images/laba/${item.game_img}`)
+                `${this.$store.state.chooseImgSrc}/all_images/laba/${item.game_img}`,
+            ),
           );
         }
       });
