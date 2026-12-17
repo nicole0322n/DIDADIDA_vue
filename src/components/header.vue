@@ -1,20 +1,29 @@
 <template>
   <div class="header">
-    <div class="wrap" :style="{
-      'background-color': headerColor,
-      top: 0,
-      left: 0,
-      'z-index': 8,
-      width: '100%',
-    }">
+    <div
+      class="wrap"
+      :style="{
+        'background-color': headerColor,
+        top: 0,
+        left: 0,
+        'z-index': 8,
+        width: '100%',
+      }"
+    >
       <!-- logo -->
 
       <!-- this.checkLogoPic = false; -->
       <div :class="{ logo: !checkLogoPic, logoChange: checkLogoPic }">
-        <router-link to="/" v-if="!checkLogoPic"><img :src="`${this.$store.state.chooseImgSrc}/all_images/logo_all.svg`"
-            alt="" /></router-link>
-        <router-link to="/" v-if="checkLogoPic"><img :src="`${this.$store.state.chooseImgSrc}/all_images/logo_half.svg`"
-            alt="" /></router-link>
+        <router-link to="/" v-if="!checkLogoPic"
+          ><img
+            :src="`${this.$store.state.chooseImgSrc}all_images/logo_all.svg`"
+            alt=""
+        /></router-link>
+        <router-link to="/" v-if="checkLogoPic"
+          ><img
+            :src="`${this.$store.state.chooseImgSrc}all_images/logo_half.svg`"
+            alt=""
+        /></router-link>
       </div>
 
       <nav class="main-nav" :style="{ color: markColor }">
@@ -40,8 +49,11 @@
           <router-link to="/explore">{{ $t(menuTitle.animal) }}</router-link>
           <ul class="sub-menu">
             <li v-for="animalSub in animalSub" key="animalSub">
-              <router-link :to="animalSub.link" @click="changePageMove(animalSub.name)">{{ $t(animalSub.name)
-              }}</router-link>
+              <router-link
+                :to="animalSub.link"
+                @click="changePageMove(animalSub.id)"
+                >{{ $t(animalSub.name) }}</router-link
+              >
             </li>
           </ul>
         </div>
@@ -59,18 +71,35 @@
         <!-- 會員登入 -->
         <div class="icons">
           <span>
-            <i @click="this.$store.state.storeShowLogin = true" v-if="!this.$store.state.userName"
-              class="fa-solid fa-user" style="color: #eee"></i>
-            <div v-if="this.$store.state.userName" @click="this.$router.push('./member')" style="color: #eee"
-              class="name">
+            <i
+              @click="this.$store.state.storeShowLogin = true"
+              v-if="!this.$store.state.userName"
+              class="fa-solid fa-user"
+              style="color: #eee"
+            ></i>
+            <div
+              v-if="this.$store.state.userName"
+              @click="this.$router.push('./member')"
+              style="color: #eee"
+              class="name"
+            >
               {{ this.$store.state.userName }}
             </div>
-            <span v-if="this.$store.state.userName" @click="logOutAPI()" class="logOutBtn">{{ $t('登出') }}</span>
+            <span
+              v-if="this.$store.state.userName"
+              @click="logOutAPI()"
+              class="logOutBtn"
+              >{{ $t("登出") }}</span
+            >
           </span>
 
           <!-- 購物車 -->
-          <router-link to="/shoppingcart" class="cart"><i class="fa-solid fa-cart-shopping" style="color: #eee"></i>
-            <span class="cart-count" v-if="this.$store.state.userName">{{ cartItemCount }}</span></router-link>
+          <router-link to="/shoppingcart" class="cart"
+            ><i class="fa-solid fa-cart-shopping" style="color: #eee"></i>
+            <span class="cart-count" v-if="this.$store.state.userName">{{
+              cartItemCount
+            }}</span></router-link
+          >
         </div>
         <!-- 語言切換 -->
         <div class="select">
@@ -79,24 +108,43 @@
             <option value="en">English</option>
             <!-- 添加其他支持的語言選項 -->
           </select>
-          <span><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i></span>
+          <span
+            ><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i
+          ></span>
         </div>
       </nav>
       <!-- 手機menu -->
 
       <div class="rwd_menu">
         <span class="rwd_member">
-          <i @click="this.$store.state.storeShowLogin = true" v-if="!this.$store.state.userName" class="fa-solid fa-user"
-            style="color: #eee"></i>
-          <div v-if="this.$store.state.userName" @click="this.$router.push('./member')" style="color: #eee" class="name">
+          <i
+            @click="this.$store.state.storeShowLogin = true"
+            v-if="!this.$store.state.userName"
+            class="fa-solid fa-user"
+            style="color: #eee"
+          ></i>
+          <div
+            v-if="this.$store.state.userName"
+            @click="this.$router.push('./member')"
+            style="color: #eee"
+            class="name"
+          >
             {{ this.$store.state.userName }}
           </div>
-          <span v-if="this.$store.state.userName" @click="logOutAPI()" class="logOutBtn">登出</span>
+          <span
+            v-if="this.$store.state.userName"
+            @click="logOutAPI()"
+            class="logOutBtn"
+            >登出</span
+          >
         </span>
         <div class="navigation">
           <input type="checkbox" class="navigation__checkbox" id="nav-toggle" />
           <label for="nav-toggle" class="navigation__button">
-            <span class="navigation__icon" aria-label="toggle navigation menu"></span>
+            <span
+              class="navigation__icon"
+              aria-label="toggle navigation menu"
+            ></span>
           </label>
           <div class="navigation__background"></div>
 
@@ -105,10 +153,19 @@
               <div class="btn_wrap">
                 <div class="icons">
                   <!-- 購物車 -->
-                  <router-link class="cart" to="/shoppingcart" @click="closeMobileMenu"><i
-                      class="fa-solid fa-cart-shopping" style="color: #eee"></i><span class="cart-count"
-                      v-if="this.$store.state.userName">{{ cartItemCount
-                      }}</span>
+                  <router-link
+                    class="cart"
+                    to="/shoppingcart"
+                    @click="closeMobileMenu"
+                    ><i
+                      class="fa-solid fa-cart-shopping"
+                      style="color: #eee"
+                    ></i
+                    ><span
+                      class="cart-count"
+                      v-if="this.$store.state.userName"
+                      >{{ cartItemCount }}</span
+                    >
                   </router-link>
                 </div>
                 <div class="select">
@@ -117,7 +174,12 @@
                     <option value="en">English</option>
                     <!-- 添加其他支持的語言選項 -->
                   </select>
-                  <span><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i></span>
+                  <span
+                    ><i
+                      class="fa-solid fa-chevron-down"
+                      style="color: #eeeeee"
+                    ></i
+                  ></span>
                 </div>
               </div>
               <!-- 關於DIDA -->
@@ -126,7 +188,9 @@
                   $t(menuTitle.about)
                 }}</a>
                 <ul class="dropdown" v-if="showAboutDropdown">
-                  <router-link to="/about" @click="closeMobileMenu">{{ $t('關於我們') }}</router-link>
+                  <router-link to="/about" @click="closeMobileMenu">{{
+                    $t("關於我們")
+                  }}</router-link>
                   <li v-for="aboutSub in aboutSub" key="aboutSub">
                     <router-link :to="aboutSub.link" @click="closeMobileMenu">{{
                       $t(aboutSub.name)
@@ -179,7 +243,6 @@ export default {
       headerPosition: "relative",
       showAboutDropdown: false,
       showBuyDropdown: false,
-      // markColor: '#333',
       menuTitle: {
         about: "關於DIDA",
         news: "最新消息",
@@ -187,17 +250,16 @@ export default {
         buy: "DIDA商城",
       },
       aboutSub: [
-        //  { link: "/about", name: "關於我們" },
         { link: "/faq", name: "常見問答" },
         { link: "/guide", name: "園區導覽" },
         { link: "/interact", name: "互動遊戲" },
       ],
       animalSub: [
-        { link: "/#", name: "表層海洋帶" },
-        { link: "/#", name: "中層海洋帶" },
-        { link: "/#", name: "深層海洋帶" },
-        { link: "/#", name: "深淵層海洋帶" },
-        { link: "/#", name: "超深淵層海洋帶" },
+        { link: "/#", id: "one", name: "表層海洋帶" },
+        { link: "/#", id: "two", name: "中層海洋帶" },
+        { link: "/#", id: "three", name: "深層海洋帶" },
+        { link: "/#", id: "four", name: "深淵層海洋帶" },
+        { link: "/#", id: "five", name: "超深淵層海洋帶" },
       ],
       buySub: [
         { link: "/product", name: "DIDA購物" },
@@ -217,14 +279,6 @@ export default {
         },
       ],
       selectedLanguage: "zh-TW", // 默認語言
-      // language: [
-      //   {
-      //     option: "繁體中文",
-      //   },
-      //   {
-      //     option: "英文",
-      //   },
-      // ],
     };
   },
   watch: {
@@ -244,71 +298,12 @@ export default {
     },
   },
   methods: {
-    haederMark(name) {
-      if (name == "最新消息") {
-        this.markColor = "#57a3f3";
-      } else {
-        this.markColor = "#eee";
-      }
-    },
-    changePageMove(name) {
-      if (name == "表層海洋帶") {
-        // this.$router.push({ path: '/product', query: { article: 'footer' } });
-        this.$router.push({ path: "/explore", query: { article: "one" } });
-        setTimeout(() => {
-          // 获取滚动目标元素
-          const target = document.getElementById("one");
-
-          // 滚动到目标元素
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      } else if (name == "中層海洋帶") {
-        this.$router.push({ path: "/explore", query: { article: "two" } });
-        setTimeout(() => {
-          // 获取滚动目标元素
-          const target = document.getElementById("two");
-
-          // 滚动到目标元素
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      } else if (name == "深層海洋帶") {
-        this.$router.push({ path: "/explore", query: { article: "three" } });
-        setTimeout(() => {
-          // 获取滚动目标元素
-          const target = document.getElementById("three");
-
-          // 滚动到目标元素
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      } else if (name == "深淵層海洋帶") {
-        this.$router.push({ path: "/explore", query: { article: "four" } });
-        setTimeout(() => {
-          // 获取滚动目标元素
-          const target = document.getElementById("four");
-
-          // 滚动到目标元素
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      } else if (name == "超深淵層海洋帶") {
-        this.$router.push({ path: "/explore", query: { article: "five" } });
-        setTimeout(() => {
-          // 获取滚动目标元素
-          const target = document.getElementById("five");
-
-          // 滚动到目标元素
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      }
+    changePageMove(id) {
+      this.$router.push({ path: "/explore", query: { article: id } });
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     },
     logOutAPI() {
       fetch("https://tibamef2e.com/cgd103/g1/api/postMemberLogout.php")
@@ -325,8 +320,6 @@ export default {
       }
     },
     handleScroll(event) {
-      // console.log(event);
-      // console.log(window.scrollY);
       if (window.scrollY == 0) {
         this.headerColor = "rgba(35, 45, 71, 0)";
         this.checkLogoPic = false;
@@ -428,7 +421,7 @@ export default {
     justify-content: center;
   }
 
-  .main-menu a.router-link-exact-active {
+  .main-menu a.router-link-exact-active:not(.sub-menu a) {
     color: #b6e3d8;
   }
 
@@ -713,7 +706,7 @@ option:checked {
           transition: all 0.3s ease-in-out 0s, visibility 0s linear 0.3s;
           z-index: 2;
 
-          >li {
+          > li {
             margin: 1rem 0;
           }
 
@@ -739,12 +732,12 @@ option:checked {
 
       // menu字
 
-      .navigation__checkbox:checked~.navigation__background {
+      .navigation__checkbox:checked ~ .navigation__background {
         transform: scale(80);
         opacity: 1;
       }
 
-      .navigation__checkbox:checked~.navigation__nav {
+      .navigation__checkbox:checked ~ .navigation__nav {
         width: 100%;
         visibility: visible;
         opacity: 1;
@@ -781,17 +774,21 @@ option:checked {
       }
 
       //menu叉叉
-      .navigation__checkbox:checked+.navigation__button .navigation__icon {
+      .navigation__checkbox:checked + .navigation__button .navigation__icon {
         background-color: transparent;
         box-shadow: none;
       }
 
-      .navigation__checkbox:checked+.navigation__button .navigation__icon::before {
+      .navigation__checkbox:checked
+        + .navigation__button
+        .navigation__icon::before {
         top: 0;
         transform: rotate(135deg);
       }
 
-      .navigation__checkbox:checked+.navigation__button .navigation__icon::after {
+      .navigation__checkbox:checked
+        + .navigation__button
+        .navigation__icon::after {
         top: 0;
         transform: rotate(-135deg);
       }
