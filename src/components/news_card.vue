@@ -10,7 +10,10 @@
   <div class="card" v-for="(item, index) in displayedNews" :key="index">
     <a href="#">
       <div class="pic">
-        <img :src="`${this.$store.state.chooseImgSrc}/all_images/news/${item.news_img}`" alt="" />
+        <img
+          :src="`${this.$store.state.chooseImgSrc}all_images/news/${item.news_img}`"
+          alt=""
+        />
       </div>
       <div class="tag">{{ item.news_category }}</div>
       <div class="news_title">
@@ -25,7 +28,13 @@
       </div>
     </a>
   </div>
-  <Page class="page" :total="filteredNews.length" @on-change="updatePage" :page-size="pageSize" v-model="this.currentPage"/>
+  <Page
+    class="page"
+    :total="filteredNews.length"
+    @on-change="updatePage"
+    :page-size="pageSize"
+    v-model="this.currentPage"
+  />
 </template>
 
 <script>
@@ -34,9 +43,7 @@ export default {
   data() {
     return {
       showPage: true,
-      news_content: [
-     
-      ],
+      news_content: [],
       pageSize: 9,
       currentPage: 1,
       displayedNews: [],
@@ -48,8 +55,11 @@ export default {
   },
   async mounted() {
     try {
-      // 非同步請求數據
-      const response = await fetch(`${this.$store.state.APIurl}newsSelect.php`);
+      // 非同步請求數據，面試改靜態json
+      // const response = await fetch(`${this.$store.state.APIurl}newsSelect.php`);
+      const response = await fetch(
+        `${process.env.BASE_URL}mock/newsSelect.json`,
+      );
       const myJson = await response.json();
       this.news_content = myJson.filter((item) => item.news_state !== "0");
 
@@ -90,18 +100,18 @@ export default {
 
       if (this.tagOption !== "所有主題") {
         filteredNews = filteredNews.filter(
-          (item) => item.news_category === this.tagOption
+          (item) => item.news_category === this.tagOption,
         );
       }
       if (this.timeOption === "由新到舊") {
         filteredNews.sort(
           (a, b) =>
-            new Date(b.news_date).getTime() - new Date(a.news_date).getTime()
+            new Date(b.news_date).getTime() - new Date(a.news_date).getTime(),
         );
       } else if (this.timeOption === "由舊到新") {
         filteredNews.sort(
           (a, b) =>
-            new Date(a.news_date).getTime() - new Date(b.news_date).getTime()
+            new Date(a.news_date).getTime() - new Date(b.news_date).getTime(),
         );
       }
 

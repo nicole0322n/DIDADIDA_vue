@@ -1,15 +1,25 @@
 <template>
   <div class="select_btn">
-    <prodSelect @transferClass="getClass" @transferPrice="getPrice" @transferSearch="searchClick"></prodSelect>
+    <prodSelect
+      @transferClass="getClass"
+      @transferPrice="getPrice"
+      @transferSearch="searchClick"
+    ></prodSelect>
   </div>
   <div class="card" v-for="(i, index) in chooseItem" :key="i.imageSrc">
     <div class="heart">
-      <heart @change-heart="changeHeart($event, i, index)" :keepLove="keepHeartArr[index]"
-        :is-active="mountedShowLove.findIndex((v) => v == i.prod_id) > -1"></heart>
+      <heart
+        @change-heart="changeHeart($event, i, index)"
+        :keepLove="keepHeartArr[index]"
+        :is-active="mountedShowLove.findIndex((v) => v == i.prod_id) > -1"
+      ></heart>
     </div>
     <div class="pic">
-      <a href="#" @click.prevent="showProductDetails(i)"><img :src="`${this.$store.state.chooseImgSrc}all_images/product/${i.prod_img}`"
-          :alt="i.prod_img" /></a>
+      <a href="#" @click.prevent="showProductDetails(i)"
+        ><img
+          :src="`${this.$store.state.chooseImgSrc}all_images/product/${i.prod_img}`"
+          :alt="i.prod_img"
+      /></a>
     </div>
 
     <div class="name">
@@ -52,7 +62,9 @@
       <div class="modal-content">
         <div class="prod-content">
           <div class="prod-img">
-            <img :src="`${this.$store.state.chooseImgSrc}/all_images/product/${selectedProduct.prod_img}`" />
+            <img
+              :src="`${this.$store.state.chooseImgSrc}all_images/product/${selectedProduct.prod_img}`"
+            />
           </div>
           <div class="prod-info">
             <div>
@@ -69,8 +81,13 @@
     </div>
   </transition>
   <!-- ↑↑↑ 商品彈窗 ↑↑↑ -->
-  <Page :total="chooseItem2.length" @on-change="updatePage" class="changepage" :page-size="pageSize"
-    v-model="this.getPage" />
+  <Page
+    :total="chooseItem2.length"
+    @on-change="updatePage"
+    class="changepage"
+    :page-size="pageSize"
+    v-model="this.getPage"
+  />
 </template>
 
 <script>
@@ -100,7 +117,8 @@ export default {
   },
   created() {
     this.mountedShowLove = [];
-    fetch(`${this.$store.state.APIurl}prod_cardFavSelect.php`)
+    // fetch(`${this.$store.state.APIurl}prod_cardFavSelect.php`) -> 面試改靜態json
+    fetch(`${process.env.BASE_URL}mock/prod_cardFavSelect.json`)
       .then(function (response) {
         return response.json();
       })
@@ -118,9 +136,10 @@ export default {
   },
   async mounted() {
     try {
-      // 非同步請求數據
+      // 非同步請求數據，面試改靜態json
       const response = await fetch(
-        `${this.$store.state.APIurl}productSelect.php`
+        // `${this.$store.state.APIurl}productSelect.php`,
+        `${process.env.BASE_URL}mock/productSelect.json`,
       );
       const myJson = await response.json();
       for (let i = 0; i < myJson.length; i++) {
@@ -199,17 +218,17 @@ export default {
       let chooseItem2 = this.cardsAll;
       if (this.selectOption !== "所有商品") {
         chooseItem2 = chooseItem2.filter(
-          (item) => item.prod_category === this.selectOption
+          (item) => item.prod_category === this.selectOption,
         );
       }
 
       if (this.getPriceOption === "由低到高") {
         chooseItem2.sort(
-          (a, b) => parseInt(a.prod_price) - parseInt(b.prod_price)
+          (a, b) => parseInt(a.prod_price) - parseInt(b.prod_price),
         );
       } else if (this.getPriceOption === "由高到低") {
         chooseItem2.sort(
-          (a, b) => parseInt(b.prod_price) - parseInt(a.prod_price)
+          (a, b) => parseInt(b.prod_price) - parseInt(a.prod_price),
         );
       }
       const searchInput = this.searchInput.toUpperCase();
@@ -217,7 +236,6 @@ export default {
         chooseItem2 = chooseItem2.filter((i) => {
           const search_content = i.prod_name.toUpperCase();
           return search_content.includes(searchInput);
-
         });
       }
 
@@ -253,7 +271,7 @@ export default {
     },
     changeHeart(isFav, i, index) {
       const mountedShowLoveIndex = this.mountedShowLove.findIndex(
-        (v) => v == i.prod_id
+        (v) => v == i.prod_id,
       );
 
       if (mountedShowLoveIndex > -1) {
@@ -547,7 +565,7 @@ export default {
       font-size: map-get($fontSizes, "p");
     }
 
-    >p {
+    > p {
       margin-top: 30px;
       line-height: 30px;
     }
@@ -609,7 +627,6 @@ export default {
       display: initial;
     }
 
-
     .heart {
       margin: 0 0 -50px auto;
     }
@@ -637,7 +654,7 @@ export default {
       width: 80%;
       margin-top: 10px;
 
-      >p {
+      > p {
         margin-top: 10px;
         line-height: 30px;
       }

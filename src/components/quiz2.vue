@@ -41,7 +41,9 @@
         </div>
       </div>
 
-      <div @click="complete" class="cmpBtn" v-if="!showResult">{{$t('完成問卷')}}</div>
+      <div @click="complete" class="cmpBtn" v-if="!showResult">
+        {{ $t("完成問卷") }}
+      </div>
       <div
         v-if="notComplete"
         class="notCmpBtn"
@@ -72,7 +74,8 @@ export default {
     };
   },
   mounted() {
-    fetch(`${this.$store.state.APIurl}quiz.php`)
+    // fetch(`${this.$store.state.APIurl}quiz.php`)
+    fetch(`${process.env.BASE_URL}mock/quizSelect.json`)
       .then(function (response) {
         return response.json();
       })

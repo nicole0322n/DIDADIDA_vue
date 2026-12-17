@@ -3,7 +3,7 @@
     <div class="containerPic" v-if="this.$store.state.questionPic">
       <img
         class="questionMark"
-        :src="`${this.$store.state.chooseImgSrc}/all_images/laba/question_mark.jpg`"
+        :src="`${this.$store.state.chooseImgSrc}all_images/laba/question_mark.jpg`"
         alt=""
       />
     </div>
@@ -125,7 +125,7 @@ export default {
         if (randomNum == 1) {
           this.guessNum = 1;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[5].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[5].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[5].game_img}`;
 
           this.title = this.labaAPI[5].game_title;
           this.post = this.labaAPI[5].game_text;
@@ -166,7 +166,7 @@ export default {
         } else if (randomNum == 2) {
           this.guessNum = 2;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[4].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[4].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[4].game_img}`;
 
           this.title = this.labaAPI[4].game_title;
           this.post = this.labaAPI[4].game_text;
@@ -207,7 +207,7 @@ export default {
         } else if (randomNum == 3) {
           this.guessNum = 3;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[3].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[3].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[3].game_img}`;
 
           this.title = this.labaAPI[3].game_title;
           this.post = this.labaAPI[3].game_text;
@@ -248,7 +248,7 @@ export default {
         } else if (randomNum == 4) {
           this.guessNum = 4;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[2].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[2].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[2].game_img}`;
 
           this.title = this.labaAPI[2].game_title;
           this.post = this.labaAPI[2].game_text;
@@ -289,7 +289,7 @@ export default {
         } else if (randomNum == 5) {
           this.guessNum = 5;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[1].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[1].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[1].game_img}`;
 
           this.title = this.labaAPI[1].game_title;
           this.post = this.labaAPI[1].game_text;
@@ -330,7 +330,7 @@ export default {
         } else if (randomNum == 6) {
           this.guessNum = 6;
           // this.imgSrc = require(`../../public/all_images/laba/${this.labaAPI[1].game_img}`);
-          this.imgSrc = `${this.$store.state.chooseImgSrc}/all_images/laba/${this.labaAPI[1].game_img}`;
+          this.imgSrc = `${this.$store.state.chooseImgSrc}all_images/laba/${this.labaAPI[1].game_img}`;
 
           this.title = this.labaAPI[1].game_title;
           this.post = this.labaAPI[1].game_text;
@@ -376,8 +376,8 @@ export default {
     },
   },
   mounted() {
-    fetch(`${this.$store.state.APIurl}labaSelect.php`)
-      // fetch("http://localhost/dida_project/server/php/labaSelect.php")
+    // fetch(`${this.$store.state.APIurl}labaSelect.php`) -> 面試改靜態json
+    fetch(`${process.env.BASE_URL}mock/labaSelect.json`)
       .then(function (response) {
         return response.json();
       })
@@ -391,8 +391,7 @@ export default {
           this.labaPicALL = this.labaPicALL.concat(
             myJson.map(
               (item) =>
-                // require(`../../public/all_images/laba/${item.game_img}`)
-                `${this.$store.state.chooseImgSrc}/all_images/laba/${item.game_img}`,
+                `${this.$store.state.chooseImgSrc}all_images/laba/${item.game_img}`,
             ),
           );
         }
@@ -425,14 +424,9 @@ export default {
 
   .containerPic {
     width: 474px;
-    //height: 474px;
     border-radius: 5px;
-    // border: 5px #172c40 solid;
-    // clip-path: ellipse(50% 50% at 50% 40%);
     margin: 0 auto;
     overflow: hidden;
-    // transition: transform ease-in 0.1s, box-shadow ease-in 0.25s;
-    // box-shadow: 0 1px 10px #a7cbec;
 
     position: relative;
     z-index: 2;
@@ -487,7 +481,6 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    //padding: 10px 200px;
     padding: 10px 0px;
     color: #03e9f4;
     font-size: 16px;
@@ -555,13 +548,6 @@ export default {
 
   .questionMark {
     width: 100%;
-  }
-
-  .rePlay {
-    // @include selectBtn;
-    // padding: 5px 35px;
-    // transition: transform ease-in 0.1s, box-shadow ease-in 0.25s;
-    // box-shadow: 0 0.5px 5px #a7cbec;
   }
 }
 
