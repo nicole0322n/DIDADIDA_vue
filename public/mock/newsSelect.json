@@ -1,0 +1,119 @@
+[
+  {
+    "news_id": "1",
+    "news_img": "dolphin_show2.jpg",
+    "news_title": "\u6d77\u8c5a\u79c0",
+    "news_content": "\u53ef\u6b23\u8cde\u5230\u570b\u5167\u898f\u6a21\u6700\u5927\uff0c\u7d50\u5408\u5927\u578b\u8996\u89ba\u5f71\u50cf\u3001\u52d5\u614b\u6c34\u821e\u8207\u5f37\u529b\u97f3\u97ff\u8a2d\u5099\u7684 3 \u7a2e\u6c34\u821e\u8868\u6f14\u7bc0\u76ee\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  },
+  {
+    "news_id": "2",
+    "news_img": "mermaid_show.jpg",
+    "news_title": "\u7f8e\u4eba\u9b5a\u79c0",
+    "news_content": "\u63a2\u7d22\u6df1\u6d77\u7684\u795e\u5947\u4e4b\u8655\uff0c\u9080\u60a8\u4e00\u8d77\u4f86\u89aa\u8eab\u898b\u8b49\u7f8e\u4eba\u9b5a\u7684\u512a\u96c5\u548c\u795e\u79d8\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  },
+  {
+    "news_id": "3",
+    "news_img": "aquarium_many_people.jpg",
+    "news_title": "\u661f\u5149\u9580\u7968\u512a\u60e0",
+    "news_content": "\u5e36\u4e0a\u5bb6\u4eba\u548c\u670b\u53cb\uff0c\u4e00\u8d77\u5728\u661f\u661f\u7684\u7167\u8000\u4e0b\uff0c\u591c\u8a2a\u6c34\u65cf\u9928\u5ea6\u904e\u4e00\u500b\u96e3\u5fd8\u7684\u591c\u665a\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u512a\u60e0",
+    "news_state": "1"
+  },
+  {
+    "news_id": "4",
+    "news_img": "water_show.jpg",
+    "news_title": "\u6c34\u821e\u79c0",
+    "news_content": "\u8b93\u6c34\u6d41\u3001\u97f3\u6a02\u548c\u5149\u7dda\u5171\u540c\u7de8\u7e54\u51fa\u4e00\u500b\u5922\u5e7b\u7684\u6545\u4e8b\uff0c\u9019\u662f\u4e00\u5834\u8996\u89ba\u548c\u807d\u89ba\u7684\u76db\u5bb4\uff0c\u7d55\u5c0d\u4e0d\u5bb9\u932f\u904e\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  },
+  {
+    "news_id": "5",
+    "news_img": "underwater_show.jpg",
+    "news_title": "\u6c34\u4e0b\u821e\u8e48\u8868\u6f14",
+    "news_content": "\u821e\u8005\u5728\u6c34\u4e0b\uff0c\u642d\u914d\u8457\u97f3\u6a02\u8207\u71c8\u5149\u821e\u52d5\u51fa\u512a\u7f8e\u52d5\u4eba\u7684\u821e\u59ff\uff0c\u5e36\u60a8\u9818\u7565\u4e00\u5834\u6c34\u4e0b\u821e\u53f0\u5287\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  },
+  {
+    "news_id": "6",
+    "news_img": "aquarium-box.jpg",
+    "news_title": "\u958b\u5e55\u6d3b\u52d5",
+    "news_content": "DIDADIDA\u76db\u5927\u958b\u5e55\uff0c\u9650\u6642\u7968\u50f9\u512a\u60e0\u8207\u773e\u591a\u958b\u5e55\u6d3b\u52d5\u7b49\u60a8\u4f86\u8207\u6211\u5011\u540c\u6b61",
+    "news_date": "2022-12-05",
+    "news_category": "\u6d3b\u52d5",
+    "news_state": "1"
+  },
+  {
+    "news_id": "7",
+    "news_img": "perfomance_dive.jpg",
+    "news_title": "\u6f5b\u6c34\u9935\u98df\u79c0",
+    "news_content": "\u4e0d\u5bb9\u932f\u904e\u7684\u6f5b\u6c34\u9935\u98df\u79c0\uff0c\u5e36\u60a8\u8fd1\u8ddd\u96e2\u89c0\u5bdf\u6d77\u6d0b\u751f\u7269\u9032\u98df\u77ac\u9593",
+    "news_date": "2023-10-08",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  },
+  {
+    "news_id": "8",
+    "news_img": "jellyfish_box.jpg",
+    "news_title": "\u5b98\u7db2\u7368\u5bb6\u512a\u60e0",
+    "news_content": "\u7279\u5225\u512a\u60e0\u9650\u6642\u4f86\u8972\uff01\u4ee5\u8d85\u503c\u50f9\u683c\u5165\u5834\uff0c\u6709\u7db2\u7f8e\u5fc5\u62cd\u6c34\u6bcd\u7bb1\u548c\u773e\u591a\u71b1\u9580\u62cd\u7167\u9ede\uff0c\u9080\u8acb\u60a8\u4f86\u62cd\u500b\u5920\u3002",
+    "news_date": "2023-02-26",
+    "news_category": "\u512a\u60e0",
+    "news_state": "1"
+  },
+  {
+    "news_id": "9",
+    "news_img": "underwater_tunnel.jpg",
+    "news_title": "\u591c\u5bbf\u6d77\u5e95\u96a7\u9053",
+    "news_content": "\u9080\u8acb\u60a8\u9ad4\u9a57\u9019\u4e00\u5947\u5999\u591c\u665a\uff0c\u53c3\u8207\u6211\u5011\u4ee4\u4eba\u9a5a\u5606\u7684\u591c\u5bbf\u6d77\u5e95\u96a7\u9053\u6d3b\u52d5\u3002",
+    "news_date": "2023-10-08",
+    "news_category": "\u6d3b\u52d5",
+    "news_state": "1"
+  },
+  {
+    "news_id": "10",
+    "news_img": "credit_card.jpg",
+    "news_title": "\u4fe1\u7528\u5361\u512a\u60e0",
+    "news_content": "\u4f7f\u7528\u6307\u5b9a\u4fe1\u7528\u5361\uff0c\u9580\u7968\u4eab85\u6298",
+    "news_date": "2023-04-26",
+    "news_category": "\u512a\u60e0",
+    "news_state": "1"
+  },
+  {
+    "news_id": "11",
+    "news_img": "happy_birthday.jpg",
+    "news_title": "\u7576\u6708\u58fd\u661f\u512a\u60e0",
+    "news_content": "\u7576\u6708\u58fd\u661f\u51fa\u793a\u8b49\u4ef6\uff0c\u5373\u53ef\u4eab\u9580\u79689\u6298\u512a\u60e0",
+    "news_date": "2023-01-01",
+    "news_category": "\u512a\u60e0",
+    "news_state": "1"
+  },
+  {
+    "news_id": "12",
+    "news_img": "beach_concert.jpg",
+    "news_title": "\u6d77\u7058\u8de8\u5e74\u6f14\u5531\u6703",
+    "news_content": "\u4f86\u81ea\u6d77\u7058\u7684\u547c\u559a\uff01\u8b93\u6211\u5011\u4e00\u540c\u8fce\u63a5\u65b0\u7684\u4e00\u5e74\uff0c\u6c90\u6d74\u5728\u661f\u5149\u4e0b\uff0c\u4eab\u53d7\u97f3\u6a02\u548c\u6fc0\u60c5\u7684\u4ea4\u7e54\u30022022\u5e74\u7684\u8de8\u5e74\u591c\uff0c\u6211\u5011\u5c07\u5728\u6c99\u7058\u4e0a\u8209\u884c\u4e00\u5834\u7368\u4e00\u7121\u4e8c\u7684\u6f14\u5531\u6703\uff0c\u70ba\u9019\u500b\u7279\u6b8a\u7684\u6642\u523b\u5e36\u4f86\u97f3\u6a02\u7684\u9957\u5bb4\u3002",
+    "news_date": "2022-12-15",
+    "news_category": "\u6d3b\u52d5",
+    "news_state": "1"
+  },
+  {
+    "news_id": "13",
+    "news_img": "6527f50e715cf.jpg",
+    "news_title": "1",
+    "news_content": "1",
+    "news_date": "2023-10-12",
+    "news_category": "\u8868\u6f14",
+    "news_state": "1"
+  }
+]
