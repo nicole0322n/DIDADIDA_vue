@@ -86,11 +86,7 @@ export default {
         {
           currentImageIndex: 0,
           value: 0,
-          imgSrc: [
-            require("../../public/all_images/about/about1.png"),
-            // require("../../public/all_images/about/about1-2.png"),
-            // require("../../public/all_images/about/about1-3.png"),
-          ],
+          imgSrc: [require("../../public/all_images/about/about1.png")],
           imgSrc2: [require("../../public/all_images/about/about1-2.png")],
           imgSrc3: [require("../../public/all_images/about/about1-3.png")],
           altText: "關於我們第一張圖",
@@ -103,11 +99,7 @@ export default {
         },
         {
           value: 0,
-          imgSrc: [
-            require("../../public/all_images/about/about2.png"),
-            // require("../../public/all_images/about/about2-2.png"),
-            // require("../../public/all_images/about/about2-3.png"),
-          ],
+          imgSrc: [require("../../public/all_images/about/about2.png")],
           imgSrc2: [require("../../public/all_images/about/about2-2.png")],
           imgSrc3: [require("../../public/all_images/about/about2-3.png")],
           altText: "關於我們第二張圖",
@@ -120,11 +112,7 @@ export default {
         },
         {
           value: 0,
-          imgSrc: [
-            require("../../public/all_images/about/about3.png"),
-            // require("../../public/all_images/about/about3-2.png"),
-            // require("../../public/all_images/about/about3-3.png"),
-          ],
+          imgSrc: [require("../../public/all_images/about/about3.png")],
           imgSrc2: [require("../../public/all_images/about/about3-2.png")],
           imgSrc3: [require("../../public/all_images/about/about3-3.png")],
           altText: "關於我們第三張圖",

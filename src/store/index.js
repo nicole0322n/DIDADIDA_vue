@@ -10,10 +10,6 @@ const publicpath =
     ? "http://localhost:8080/dida_project/server/php/"
     : "https://tibamef2e.com/chd103/g4/php/";
 
-// const imgpublicpath =
-//   process.env.NODE_ENV === "development"
-//     ? process.env.BASE_URL
-//     : "https://tibamef2e.com/chd103/g1/";
 // 中央狀態管理
 export default createStore({
   // 類似vue檔裡面的data
@@ -29,8 +25,8 @@ export default createStore({
     mem_psw: "charmy101",
     userName: "",
     shoppingCart: [], // 存儲購物車中的商品
-    showCartPopup: false, // 控制购物车弹出窗口的显示状态
-    chooseImgSrc: process.env.BASE_URL,
+    showCartPopup: false, // 控制購物車彈窗的顯示狀態
+    chooseImgSrc: process.env.BASE_URL, // 面試暫不使用 publicURL
     favoList: [],
     ticketList: [],
     totalScorePoint: 0,
@@ -68,14 +64,14 @@ export default createStore({
       state.siteLoading = val;
     },
     toggleCartPopup(state) {
-      // 切换购物车弹出视图的显示状态
+      // 切換購物車彈窗顯示狀態
       state.showCartPopup = !state.showCartPopup;
     },
     closeCartPopup() {
-      // 延迟一秒后关闭购物车弹出视图
+      // 延遲一秒後關閉購物車彈窗
       setTimeout(() => {
         this.toggleCartPopup();
-      }, 500); // 500毫秒（1秒）后关闭
+      }, 500); // 500毫秒（1秒）後關閉
     },
     addToCart(state, product) {
       // state為目前狀態，product是要加入的商品

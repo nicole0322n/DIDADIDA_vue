@@ -1,18 +1,21 @@
 <template>
   <div class="cart-popup" v-if="showCartPopup">
     <div class="cart-content">
-      <p>{{$t('已加入購物車')}}</p>
-      <img :src= "`${this.$store.state.chooseImgSrc}/all_images/doctor dida.png`" alt="">
+      <p>{{ $t("已加入購物車") }}</p>
+      <img
+        :src="`${this.$store.state.chooseImgSrc}all_images/doctor dida.png`"
+        alt=""
+      />
     </div>
   </div>
 </template>
-  
+
 <script>
 import { mapState, mapMutations } from "vuex";
 
 export default {
   computed: {
-    ...mapState(["showCartPopup"])
+    ...mapState(["showCartPopup"]),
   },
   methods: {
     ...mapMutations(["toggleCartPopup"]),
@@ -25,11 +28,11 @@ export default {
     changeLanguage() {
       // 使用i18n的setLocale方法来切换语言
       this.$i18n.locale = this.selectedLanguage;
-    }
-  }
+    },
+  },
 };
 </script>
-  
+
 <style scoped lang="scss">
 /* 样式可根据需要自定义 */
 
@@ -64,11 +67,9 @@ export default {
   width: 10%;
 }
 
-
 .cart-content p {
   font-size: 18px;
   margin: 0;
   padding: 10px;
 }
 </style>
-  

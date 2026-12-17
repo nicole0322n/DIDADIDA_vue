@@ -4,26 +4,24 @@
   </div>
   <!-- card -->
 </template>
-   
-<script>
-import prod_card from '../components/prod_card.vue'
-import login from '../components/login.vue'
-import footer1 from '../components/footer.vue'
-import header1 from '../components/header.vue'
-import wave from '../components/wave.vue'
-import prodSelect from '../components/select.vue'
-import { TreeChildConfig } from 'view-ui-plus'
 
+<script>
+import prod_card from "../components/prod_card.vue";
+import login from "../components/login.vue";
+import footer1 from "../components/footer.vue";
+import header1 from "../components/header.vue";
+import wave from "../components/wave.vue";
+import prodSelect from "../components/select.vue";
 
 export default {
-  name: 'product',
+  name: "product",
   data() {
     return {
-      chooseClass: ''
-    }
+      chooseClass: "",
+    };
   },
   props: {
-    msg: String
+    msg: String,
   },
   components: {
     prod_card,
@@ -32,75 +30,55 @@ export default {
     header1,
     wave,
     prodSelect,
-
   },
   watch: {
     "$route.query"(nVal, oVal) {
-      console.log(nVal.headerSection)
+      console.log(nVal.headerSection);
       const id = this.$route.query.headerSection;
-      console.log(id)
+      console.log(id);
       if (!id) return;
-      const el = document.getElementById(id)
-      console.log(el)
-      const y = el.getBoundingClientRect().y
-      console.log(y)
+      const el = document.getElementById(id);
+      console.log(el);
+      const y = el.getBoundingClientRect().y;
+      console.log(y);
       window.scrollTo({
         top: y,
-        behavior: 'smooth'
-      })
+        behavior: "smooth",
+      });
     },
   },
   methods: {
     toTop() {
-      this.$router.push({ path: '/product', query: { headerSection: 'header' } });
-
+      this.$router.push({
+        path: "/product",
+        query: { headerSection: "header" },
+      });
     },
     handleClass(data) {
-      this.chooseClass = data
-      console.log(this.chooseClass)
-    }
+      this.chooseClass = data;
+      console.log(this.chooseClass);
+    },
   },
   mounted() {
-    console.log(this.$route.query)
+    console.log(this.$route.query);
     const id = this.$route.query.article;
     if (!id) return;
-    const el = document.getElementById(id)
-    const y = el.getBoundingClientRect().y
-    console.log(y)
+    const el = document.getElementById(id);
+    const y = el.getBoundingClientRect().y;
+    console.log(y);
     window.scrollTo({
       top: y,
-      behavior: 'smooth'
-    })
-
-  }
-}
-
+      behavior: "smooth",
+    });
+  },
+};
 </script>
 <style scoped lang="scss">
-// @font-face {
-//     font-family: 'YourFontFamily'; /* 替换为你的字体名称 */
-//     src: url('../assets/font/NotoSerifCJKtc-Regular.otf') format('otf'); /* 替换为字体文件的实际路径 */
-
-//   }
-//   *{
-//     font-family: 'YourFontFamily' 
-//   }
-// *{
-//   font-family: 'YourFontFamily' 
-// }
 .product_button {
   width: 1200px;
   display: flex;
   justify-content: end;
 }
-
-
-
-// @font-face {
-//     font-family: 'YourFontFamily'; /* 替换为你的字体名称 *
-//     src: url('../assets/font/NotoSerifCJKtc-Regular.otf') format('otf'); /* 替换为字体文件的实际路径 */
-
-//   }
 
 .product_allCards {
   width: 1200px;
@@ -111,7 +89,7 @@ export default {
 }
 
 div {
-  font-size: map-get($fontSizes, 'div');
+  font-size: map-get($fontSizes, "div");
 }
 
 @media screen and (max-width: 768px) {
