@@ -50,11 +50,7 @@
 
         <!-- 今日入園人數 ------------------------------------------ -->
         <div class="entrance">
-          <h3Title>
-            <template v-slot:h3>
-              <h3>{{ $t("今日入園人數") }}</h3>
-            </template>
-          </h3Title>
+          <h3Title>{{ $t("今日入園人數") }}</h3Title>
           <div class="drop">
             <div class="wave water"></div>
             <div class="wave water"></div>
@@ -70,23 +66,14 @@
         </div>
 
         <!-- 營業資訊 ------------------------------------------ -->
-
-        <h3Title>
-          <template v-slot:h3>
-            <h3>{{ $t("票價資訊") }}</h3>
-          </template>
-        </h3Title>
+        <h3Title>{{ $t("票價資訊") }}</h3Title>
         <ticketPrice></ticketPrice>
         <router-link to="/ticket"
           ><button>{{ $t("立即購票") }}</button></router-link
         >
 
         <!-- 交通指南 ------------------------------------------ -->
-        <h3Title>
-          <template v-slot:h3>
-            <h3>{{ $t("交通指南") }}</h3>
-          </template>
-        </h3Title>
+        <h3Title>{{ $t("交通指南") }}</h3Title>
         <div class="map">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14468.996712784081!2d121.2250227!3d24.9576355!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346823ea50c732a5%3A0x1b5e6ee66e9fec49!2z57ev6IKyVGliYU1l6ZmE6Kit5Lit5aOi6IG36KiT5Lit5b-D!5e0!3m2!1szh-TW!2stw!4v1690272123794!5m2!1szh-TW!2stw"
@@ -121,11 +108,7 @@
         </div>
 
         <!-- 熱賣商品 ------------------------------------------ -->
-        <h3Title>
-          <template v-slot:h3>
-            <h3>{{ $t("熱賣商品") }}</h3>
-          </template>
-        </h3Title>
+        <h3Title>{{ $t("熱賣商品") }}</h3Title>
         <div class="product">
           <div class="item" v-for="(i, index) in prodHomeSlice" :key="index">
             <div class="image">
@@ -169,11 +152,7 @@
         >
 
         <!-- 活動倒數 ------------------------------------------ -->
-        <h3Title v-if="activeAll.length > 0">
-          <template v-slot:h3>
-            <h3>{{ $t("活動倒數") }}</h3>
-          </template>
-        </h3Title>
+        <h3Title v-if="activeAll.length > 0">{{ $t("活動倒數") }}</h3Title>
         <div class="active">
           <div
             class="card"
@@ -331,7 +310,7 @@ export default {
       this.resetVisual = true;
     }, this.animationDuration + 300);
 
-    // banner接後台 -> 改讀靜態 JSON
+    // banner接後台 -> 面試改靜態json
     // fetch(`${this.$store.state.APIurl}homePicMg.php`)
     fetch(`${process.env.BASE_URL}mock/homePicMg.json`)
       .then(function (response) {
@@ -343,13 +322,13 @@ export default {
           myJson[
             i
           ].banner_pic = `${this.$store.state.chooseImgSrc}all_images/banner/${myJson[i].banner_pic}`;
-          // :src="`${this.$store.state.chooseImgSrc}/all_images/product/${selectedProduct.prod_img}`
+          // :src="`${this.$store.state.chooseImgSrc}all_images/product/${selectedProduct.prod_img}`
           myJson[i].isDis = true;
         }
         this.bannerAll = myJson;
       });
 
-    // 熱賣商品 -> 改讀靜態 JSON
+    // 熱賣商品 -> 面試改靜態json
     // fetch(`${this.$store.state.APIurl}prodHome.php`)
     fetch(`${process.env.BASE_URL}mock/homeProd.json`)
       .then(function (response) {
@@ -376,7 +355,7 @@ export default {
         for (let i = 0; i < myJson.length; i++) {
           myJson[
             i
-          ].active_img = `${this.$store.state.chooseImgSrc}/all_images/active/${myJson[i].active_img}`; // 改路徑
+          ].active_img = `${this.$store.state.chooseImgSrc}all_images/active/${myJson[i].active_img}`; // 改路徑
           const today = new Date(); // 抓今天日期
           const targetDate = new Date(myJson[i].active_star); // 把純字串變成日期的屬性
 
@@ -511,7 +490,7 @@ export default {
   .entrance {
     max-width: 1200px;
     width: 100%;
-    margin: -100px auto 0;
+    margin: -150px auto 0;
     position: relative;
 
     .drop {

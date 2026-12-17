@@ -1,30 +1,19 @@
 <template>
-  <slot name="h3"></slot>
+  <h3><slot></slot></h3>
+
+  <!--
+  slot 寫法一
+  （父層）
+  <slot></slot>
+  （子層）
+  <h3Title>熱賣商品</h3Title>
+
+  slot 寫法二
+  （父層）
+  <slot name="default"></slot>
+  （子層）
+  <h3Title>
+    <template v-slot:default>熱賣商品</template>
+  </h3Title>
+   -->
 </template>
-
-<script>
-export default {
-  name: "h3Title",
-  data() {
-    return {};
-  },
-  mounted() {},
-  methods: {},
-  computed: {},
-};
-</script>
-<style lang="scss" scoped>
-h3 {
-  width: fit-content;
-  margin: 0px auto;
-  font-size: 200px;
-  border-bottom: 3.5px solid #9fbdce;
-}
-
-h3::after {
-  content: "";
-  border: 2px solid #9fbdce;
-  display: block;
-  margin: 0 0 6px;
-}
-</style>
