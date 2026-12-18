@@ -33,7 +33,7 @@
             <div>{{ $t(i[1]) }}</div>
           </div>
           <div class="ticketSal">
-            <div>NT$ {{ $t(i[2]) }} / {{ $t("每人") }}</div>
+            <div>NT$ {{ i[2] }} / {{ $t("每人") }}</div>
             <div class="clickTicket">
               <input type="button" value="-" @click="ticketdown(index)" />
               <input type="text" :value="i[3]" />
@@ -146,7 +146,7 @@ export default {
         // this.optionDetailArr.push(...extraData);
       });
   },
-  beforeDestroy() {},
+  beforeUnmount() {},
   computed: {
     catchDate() {
       return `${new Date(this.date).getFullYear()}.${

@@ -64,9 +64,10 @@ export default {
   mounted() {
     document.addEventListener("mousemove", this.getClient);
     document.addEventListener("touchmove", this.getClient);
-    // if (this.$route.fullPath === "/?section=hide") {
-    //   this.autoPlayTrue = true;
-    // }
+  },
+  beforeUnmount() {
+    document.removeEventListener("mousemove", this.getClient);
+    document.removeEventListener("touchmove", this.getClient);
   },
 };
 </script>

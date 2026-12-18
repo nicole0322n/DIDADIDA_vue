@@ -189,7 +189,7 @@ export default {
 
     window.addEventListener("scroll", this.scrollShow);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener("scroll", this.scrollShow);
   },
   methods: {

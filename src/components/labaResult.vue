@@ -6,7 +6,7 @@
         alt=""
         class="isOpacity"
         :class="{ notOpacity: finalShow1 }"
-      /> 
+      />
     </div>
     <div class="resultPost">
       <div class="isOpacity postTitle" :class="{ notOpacity: finalShow1 }">
@@ -32,7 +32,6 @@ export default {
     return {
       imgSrcGet: "",
       imgSrcArr: [
-        
         "../../public/all_images/laba/bluewhale.jpg",
         "../../public/all_images/laba/bluewhale.jpg",
         "../../public/all_images/laba/jellyfish.jpg",
@@ -51,7 +50,7 @@ export default {
   mounted() {
     window.addEventListener("load", this.updateLabaScore);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener("load", this.updateLabaScore);
   },
   computed: {
@@ -79,7 +78,7 @@ export default {
 <style scoped lang="scss">
 .controlResult {
   // background-color: #fff;
-  background: linear-gradient(45deg,#1D3D5B ,#1D3D5B,#3F91AB,);
+  background: linear-gradient(45deg, #1d3d5b, #1d3d5b, #3f91ab);
   width: 65%;
   display: flex;
   align-items: center;
@@ -129,8 +128,8 @@ export default {
     }
   }
 }
-@media screen and (max-width: 414px){
-  .controlResult{
+@media screen and (max-width: 414px) {
+  .controlResult {
     width: 100%;
   }
 }
