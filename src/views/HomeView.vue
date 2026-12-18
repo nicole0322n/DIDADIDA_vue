@@ -4,7 +4,7 @@
   </div>
   <div v-else>
     <div>
-      <div class="index">
+      <div class="home">
         <!-- banner + open time ------------------------------------------ -->
         <div class="banner">
           <Carousel
@@ -66,141 +66,154 @@
         </div>
 
         <!-- 營業資訊 ------------------------------------------ -->
-        <h3Title>{{ $t("票價資訊") }}</h3Title>
-        <ticketPrice></ticketPrice>
-        <router-link to="/ticket"
-          ><button>{{ $t("立即購票") }}</button></router-link
-        >
+        <div>
+          <h3Title>{{ $t("票價資訊") }}</h3Title>
+          <ticketPrice></ticketPrice>
+          <router-link to="/ticket"
+            ><button>{{ $t("立即購票") }}</button></router-link
+          >
+        </div>
 
         <!-- 交通指南 ------------------------------------------ -->
-        <h3Title>{{ $t("交通指南") }}</h3Title>
-        <div class="map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14468.996712784081!2d121.2250227!3d24.9576355!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346823ea50c732a5%3A0x1b5e6ee66e9fec49!2z57ev6IKyVGliYU1l6ZmE6Kit5Lit5aOi6IG36KiT5Lit5b-D!5e0!3m2!1szh-TW!2stw!4v1690272123794!5m2!1szh-TW!2stw"
-            style="border: 0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          >
-          </iframe>
-          <div class="text">
-            <div class="address">
-              <span>{{ $t("地址") }}</span>
-              <p>{{ $t("海洋市深海區珊瑚一街404號") }}</p>
-            </div>
-            <div class="car">
-              <span>{{ $t("交通") }}</span>
-              <div class="way" v-for="car in car" :key="car.name">
-                <p>{{ $t(car.name) }}</p>
-                <p>{{ $t(car.content) }}</p>
+        <div>
+          <h3Title>{{ $t("交通指南") }}</h3Title>
+          <div class="map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14468.996712784081!2d121.2250227!3d24.9576355!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346823ea50c732a5%3A0x1b5e6ee66e9fec49!2z57ev6IKyVGliYU1l6ZmE6Kit5Lit5aOi6IG36KiT5Lit5b-D!5e0!3m2!1szh-TW!2stw!4v1690272123794!5m2!1szh-TW!2stw"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+            <div class="text">
+              <div class="address">
+                <span>{{ $t("地址") }}</span>
+                <p>{{ $t("海洋市深海區珊瑚一街404號") }}</p>
+              </div>
+              <div class="car">
+                <span>{{ $t("交通") }}</span>
+                <div class="way" v-for="car in car" :key="car.name">
+                  <p>{{ $t(car.name) }}</p>
+                  <p>{{ $t(car.content) }}</p>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="deco">
-            <img src="../../public/all_images/deco/deco_fishes.png" alt="" />
-          </div>
-          <div class="paopao">
-            <paoPao_n></paoPao_n>
-          </div>
-        </div>
-        <div class="deco star">
-          <img src="../../public/all_images/index/deco_index_star.png" alt="" />
-        </div>
-
-        <!-- 熱賣商品 ------------------------------------------ -->
-        <h3Title>{{ $t("熱賣商品") }}</h3Title>
-        <div class="product">
-          <div class="item" v-for="(i, index) in prodHomeSlice" :key="index">
-            <div class="image">
-              <router-link to="/product">
-                <img
-                  :src="`${$store.state.chooseImgSrc}all_images/product/${i.prod_img}`"
-                  alt=""
-                />
-              </router-link>
+            <div class="deco">
+              <img src="../../public/all_images/deco/deco_fishes.png" alt="" />
             </div>
-            <div class="content">
-              <div class="nub">0{{ index + 1 }}</div>
-
-              <router-link to="/product">
-                <h4>{{ i.prod_name }}</h4>
-                <div class="text">{{ i.prod_info }}</div>
-              </router-link>
-              <span>NT$ {{ i.prod_price }}</span>
-            </div>
-
             <div class="paopao">
               <paoPao_n></paoPao_n>
             </div>
           </div>
-
-          <div class="deco shark">
+          <div class="deco star">
             <img
-              src="../../public/all_images/index/deco_index_shark.png"
-              alt=""
-            />
-          </div>
-          <div class="deco whale">
-            <img
-              src="../../public/all_images/index/deco_index_whale.png"
+              src="../../public/all_images/index/deco_index_star.png"
               alt=""
             />
           </div>
         </div>
-        <router-link to="/product"
-          ><button>{{ $t("更多商品") }}</button></router-link
-        >
+
+        <!-- 熱賣商品 ------------------------------------------ -->
+        <div>
+          <h3Title>{{ $t("熱賣商品") }}</h3Title>
+          <div class="product">
+            <div class="item" v-for="(i, index) in prodHomeSlice" :key="index">
+              <div class="image">
+                <router-link to="/product">
+                  <img
+                    :src="`${$store.state.chooseImgSrc}all_images/product/${i.prod_img}`"
+                    alt=""
+                  />
+                </router-link>
+              </div>
+              <div class="content">
+                <div class="nub">0{{ index + 1 }}</div>
+
+                <router-link to="/product">
+                  <h4>{{ i.prod_name }}</h4>
+                  <div class="text">{{ i.prod_info }}</div>
+                </router-link>
+                <span>NT$ {{ i.prod_price }}</span>
+              </div>
+
+              <div class="paopao">
+                <paoPao_n></paoPao_n>
+              </div>
+            </div>
+
+            <div class="deco shark">
+              <img
+                src="../../public/all_images/index/deco_index_shark.png"
+                alt=""
+              />
+            </div>
+            <div class="deco whale">
+              <img
+                src="../../public/all_images/index/deco_index_whale.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <router-link to="/product"
+            ><button>{{ $t("更多商品") }}</button></router-link
+          >
+        </div>
 
         <!-- 活動倒數 ------------------------------------------ -->
-        <h3Title v-if="activeAll.length > 0">{{ $t("活動倒數") }}</h3Title>
-        <div class="active">
-          <div
-            class="card"
-            v-for="(i, index) in activeAll"
-            :key="i.active_title"
-          >
-            <div class="item">
-              <div class="image">
-                <img :src="i.active_img" alt="" />
+        <div>
+          <h3Title v-if="activeAll.length > 0">{{ $t("活動倒數") }}</h3Title>
+          <div class="active">
+            <div
+              class="card"
+              v-for="(i, index) in activeAll"
+              :key="i.active_title"
+            >
+              <div class="item">
+                <div class="image">
+                  <img :src="i.active_img" alt="" />
+                </div>
+                <div class="text">
+                  <span class="date"
+                    >活動時間 : {{ i.active_star }}至{{ i.active_end }}</span
+                  >
+                  <p class="title">{{ i.active_title }}</p>
+                  <p class="self">{{ i.active_content }}</p>
+                </div>
               </div>
-              <div class="text">
-                <span class="date"
-                  >活動時間 : {{ i.active_star }}至{{ i.active_end }}</span
-                >
-                <p class="title">{{ i.active_title }}</p>
-                <p class="self">{{ i.active_content }}</p>
+              <div class="day">
+                <span>倒數</span>
+                <span>{{ i.countDown }}</span>
+                <span>天</span>
               </div>
-            </div>
-            <div class="day">
-              <span>倒數</span>
-              <span>{{ i.countDown }}</span>
-              <span>天</span>
             </div>
           </div>
         </div>
 
-        <!-- 視覺互動 -------------------------------------------->
-
-        <div class="game">
+        <!-- 視覺互動(電腦) -------------------------------------------->
+        <div class="game info">
           <visual></visual>
         </div>
 
-        <div class="gameBar">
-          <div class="rangeCover">
-            <input
-              type="range"
-              v-model="lightChang"
-              min="0"
-              max="100"
-              class="slider"
-            />
-            <label for="range" id="display"
-              >\ 亮度調整{{ lightChang }}% /</label
-            >
+        <!-- 視覺互動(手機) -------------------------------------------->
+        <div>
+          <div class="gameBar">
+            <div class="rangeCover">
+              <input
+                type="range"
+                v-model="lightChang"
+                min="0"
+                max="100"
+                class="slider"
+              />
+              <label for="range" id="display"
+                >\ 亮度調整{{ lightChang }}% /</label
+              >
+            </div>
           </div>
-        </div>
-        <div class="gamePhone">
-          <div class="square" :style="{ opacity: `${lightChang}%` }"></div>
+          <div class="gamePhone">
+            <div class="square" :style="{ opacity: `${lightChang}%` }"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -226,32 +239,6 @@ export default {
       animationDuration: 4200,
       value: 0,
       lightChang: 0,
-      // products: [
-      //   {
-      //     src: require("../assets/images/index_p1.png"),
-      //     alt: "index_image1",
-      //     nub: "01",
-      //     name: "海豚娃娃",
-      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-      //     price: "NT 500",
-      //   },
-      //   {
-      //     src: require("../assets/images/index_p2.png"),
-      //     alt: "index_image2",
-      //     nub: "02",
-      //     name: "海豚抱枕",
-      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-      //     price: "NT 300",
-      //   },
-      //   {
-      //     src: require("../assets/images/index_p3.png"),
-      //     alt: "index_image3",
-      //     nub: "03",
-      //     name: "人魚吊飾",
-      //     text: "由DIDADIDA深海區最有名的傑尼海龜為造型。",
-      //     price: "NT 200",
-      //   },
-      // ],
       car: [
         {
           name: "自行開車",
@@ -281,7 +268,6 @@ export default {
     ticketPrice,
     paoPao,
     paoPao_n,
-    // carousel,
   },
   mounted() {
     fetch(`${this.$store.state.APIurl}visitorCount.php`)
@@ -385,7 +371,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.index {
+.home {
   background-color: map-get($colors, "bgc");
   // background-color: #9fabb1;
   width: 100%;

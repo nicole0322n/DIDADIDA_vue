@@ -3,7 +3,12 @@
     <div class="search_box">
       <div class="search">
         <button class="icon"><i class="fas fa-search"></i></button>
-        <input type="text" class="input-search" placeholder="搜尋" v-model="searchInput">
+        <input
+          type="text"
+          class="input-search"
+          placeholder="搜尋"
+          v-model="searchInput"
+        />
       </div>
     </div>
     <div class="select_wrap">
@@ -13,7 +18,9 @@
             {{ item.option }}
           </option>
         </select>
-        <span><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i></span>
+        <span
+          ><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i
+        ></span>
       </div>
       <div class="select">
         <select v-model="selectedmonth">
@@ -21,12 +28,14 @@
             {{ item.option }}
           </option>
         </select>
-        <span><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i></span>
+        <span
+          ><i class="fa-solid fa-chevron-down" style="color: #eeeeee"></i
+        ></span>
       </div>
     </div>
   </div>
 </template>
-  
+
 <script>
 export default {
   data() {
@@ -35,42 +44,31 @@ export default {
         { option: "所有主題" },
         { option: "表演" },
         { option: "活動" },
-        { option: "優惠" }
+        { option: "優惠" },
       ],
       monthSelect: [{ option: "由新到舊" }, { option: "由舊到新" }],
       selectedItem: "所有主題",
       selectedmonth: "由新到舊",
-      searchInput: ""
+      searchInput: "",
     };
   },
   methods: {
     handleSearch(e) {
-      console.log(e.target.value)
-      this.searchInput = e.target.value
+      this.searchInput = e.target.value;
     },
   },
   emits: ["transferClass", "transfertime"],
   watch: {
     selectedItem(newValue, oldValue) {
-      // 在这里可以处理选项变化的逻辑
-      console.log("新选项：", newValue);
-      console.log("this.selectedItem", this.selectedItem);
       this.$emit("transferClass", this.selectedItem);
     },
     selectedmonth(newValue, oldValue) {
-      // 在这里可以处理选项变化的逻辑
-      console.log("新选项：", newValue);
-      console.log("this.selectedmonth", this.selectedmonth);
       this.$emit("transfertime", this.selectedmonth);
     },
     searchInput(newValue, oldValue) {
-      // 在这里可以处理选项变化的逻辑
-      console.log("新选项：", newValue);
-      console.log("this.searchInput", this.searchInput);
       this.$emit("transferSearch", this.searchInput);
     },
   },
-
 };
 </script>
 <style scoped lang="scss">
@@ -81,7 +79,6 @@ export default {
   flex-direction: row-reverse;
   justify-content: space-evenly;
   box-sizing: border-box;
-
 
   select {
     @include selectBtn;
@@ -133,7 +130,7 @@ export default {
       letter-spacing: 2px;
       outline: none;
       border-radius: 25px;
-      transition: all .5s ease-in-out;
+      transition: all 0.5s ease-in-out;
       background-color: #b6e3d8;
       padding-right: 40px;
       color: #000000;
@@ -160,12 +157,12 @@ export default {
       background-color: transparent;
     }
 
-    .icon:focus~.input-search {
+    .icon:focus ~ .input-search {
       width: 15em;
       border-radius: 0px;
       background-color: transparent;
       border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-      transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
+      transition: all 500ms cubic-bezier(0, 0.11, 0.35, 2);
     }
 
     .input-search:focus,
@@ -174,15 +171,12 @@ export default {
       border-radius: 0px;
       background-color: transparent;
       border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-      transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
+      transition: all 500ms cubic-bezier(0, 0.11, 0.35, 2);
     }
-
   }
 }
 
-
-
-@media screen and (max-width:767px) {
+@media screen and (max-width: 767px) {
   .choose {
     display: block;
 
@@ -196,7 +190,7 @@ export default {
       margin-bottom: 1rem;
       margin-left: auto;
 
-      .icon:focus~.input-search {
+      .icon:focus ~ .input-search {
         width: 10em;
       }
 
@@ -204,10 +198,7 @@ export default {
       .input-search:not(:placeholder-shown) {
         width: 10em;
       }
-
     }
   }
-
 }
 </style>
-  

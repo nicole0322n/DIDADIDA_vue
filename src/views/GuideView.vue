@@ -31,9 +31,9 @@
                 height="150%"
               >
                 <feDropShadow
-                  dx="0.1em"
-                  dy="0.2em"
-                  stdDeviation="0.1em"
+                  dx="1"
+                  dy="2"
+                  stdDeviation="1"
                   flood-color="rgba(0,0,0,0.5)"
                 />
               </filter>
@@ -146,23 +146,6 @@
             height="100%"
             viewBox="0 0 100 100"
           >
-            <!-- 線性漸層 -->
-            <defs>
-              <filter
-                id="drop-shadow-filter"
-                x="0"
-                y="0"
-                width="150%"
-                height="150%"
-              >
-                <feDropShadow
-                  dx="0.1em"
-                  dy="0.2em"
-                  stdDeviation="0.1em"
-                  flood-color="rgba(0,0,0,0.5)"
-                />
-              </filter>
-            </defs>
             <!-- 表層區 -->
             <g @click="scrollToSection(2)" id="section1">
               <rect
@@ -748,7 +731,6 @@ h3 {
 
 /* 內右頁 */
 #book #top {
-  transform: rotateX("180deg");
   width: 45vw;
   position: relative;
   left: 0;

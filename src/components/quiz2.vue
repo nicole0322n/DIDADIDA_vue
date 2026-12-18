@@ -74,7 +74,7 @@ export default {
     };
   },
   mounted() {
-    // fetch(`${this.$store.state.APIurl}quiz.php`)
+    // fetch(`${this.$store.state.APIurl}quiz.php`) -> 面試改靜態json
     fetch(`${process.env.BASE_URL}mock/quizSelect.json`)
       .then(function (response) {
         return response.json();
@@ -109,7 +109,6 @@ export default {
 
       for (let i = 0; i < this.finalAns.length; i++) {
         // qa_no qa_ans (是,否) qa_bonus
-        console.log(this.finalAns[i][1] == this.finalAns[i][2]);
         if (this.finalAns[i][1] == this.finalAns[i][2]) {
           this.totalPoint += parseInt(this.finalAns[i][3]);
         } else {
@@ -165,7 +164,6 @@ export default {
         }
       }
       // qa_no qa_ans (是,否) qa_bonus
-      console.log(this.finalAns);
       this.totalPoint = 0;
       this.finalAns.push([index, ans, e, bonus]);
       if (this.finalAns.length >= 5) {

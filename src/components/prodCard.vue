@@ -69,7 +69,7 @@
           <div class="prod-info">
             <div>
               <h5>{{ $t(selectedProduct.prod_name) }}</h5>
-              <p>NT${{ $t(selectedProduct.prod_price) }}</p>
+              <p>NT${{ selectedProduct.prod_price }}</p>
             </div>
             <p>{{ $t(selectedProduct.prod_info) }}</p>
           </div>
@@ -194,7 +194,6 @@ export default {
       }
     },
     pushInShoppingCart(img1, name1, count1, price1) {
-      console.log([img1, name1, count1, price1]);
       if (!this.$store.state.userName) {
         alert("需先登入會員");
         return;
@@ -212,7 +211,6 @@ export default {
         count: count1,
         select: false,
       });
-      console.log(this.$store.state.shoppingCart);
     },
     allSelect() {
       let chooseItem2 = this.cardsAll;
@@ -264,9 +262,6 @@ export default {
       this.getPage = data;
       const optionStartIdx = (this.getPage - 1) * this.pageSize;
       const optionEndIdx = optionStartIdx + this.pageSize;
-      console.log(optionStartIdx);
-      console.log(optionEndIdx);
-      console.log(this.chooseItem2);
       this.chooseItem = this.chooseItem2.slice(optionStartIdx, optionEndIdx);
     },
     changeHeart(isFav, i, index) {

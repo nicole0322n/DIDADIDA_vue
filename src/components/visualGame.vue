@@ -1,64 +1,38 @@
-<!-- <template>
-  <div
-    class="wrapper"
-    @mousemove="getClient"
-    :class="{
-      wrapperChangePositionLeft: change,
-    }"
-  >
-    <div
-      class="shadow"
-      :style="{ transform: `translate(${x}px, ${y}px)` }"
-      ref="shadow"
-    ></div>
-  </div>
-</template> -->
 <template>
-  <div class="wrapper">
+  <div class="wrapper" ref="wrapper">
     <video
       :src="require('../assets/video/pexels_videos_2556894 (1080p).mp4')"
       class="videoShark"
       autoplay
       loop
-      v-if="autoPlayTrue"
-      :key="aaa"
       muted
     ></video>
     <div class="shadow" ref="shadow"></div>
-    <!-- 把shadow綁的style拿掉，解決遮蓋問題
-      :style="{ transform: `translate(${x}px, ${y}px)` }" -->
   </div>
 </template>
 <script>
 export default {
   name: "product",
   data() {
-    return {
-      x: 0,
-      y: 0,
-      change: false,
-      autoPlayTrue: true,
-      aaa: 1,
-    };
+    return {};
   },
   methods: {
     getClient(e) {
-      let x = e.clientX - document.documentElement.clientWidth * 1.8;
-      let y = e.clientY - document.documentElement.clientHeight * 1.8;
+      const wrapper = this.$refs.wrapper;
+      const shadow = this.$refs.shadow;
+      if (!wrapper || !shadow) return;
 
-      this.x = x;
-      this.y = y;
+      const rect = wrapper.getBoundingClientRect(); // 取得 wrapper 在視窗的相對位置
+      const point = e.touches ? e.touches[0] : e; // 取得 滑鼠 位置，取得方式：e or touches
 
-      if (this.$refs.shadow) {
-        this.$refs.shadow.style.transform =
-          "translate(" + x + "px, " + y + "px)";
-      } else {
-        console.error("$refs.shadow is null");
-      }
-    },
-    changeBkPosition() {
-      let x = e.clientX - document.documentElement.clientWidth * 1.5;
-      let y = e.clientY - document.documentElement.clientHeight * 1.5;
+      // 滑鼠在 wrapper 內的座標: 滑鼠在視窗相對位置 - 容器在視窗相對位置 = 滑鼠在容器裡的相對位置
+      const x = point.clientX - rect.left;
+      const y = point.clientY - rect.top;
+
+      // 滑鼠離容器中心有多遠，就移動多遠。
+      shadow.style.transform = `translate(${x - rect.width / 2}px, ${
+        y - rect.height / 2
+      }px) translate(-50%, -50%)`;
     },
   },
   mounted() {
@@ -85,8 +59,6 @@ body {
 
 .wrapper {
   height: 70vh;
-  // background-image: url("https://churaumi.okinawa/userfiles/images/area/kuroshio/media-03.jpg");
-  // background-size: cover;
   position: relative;
   overflow: hidden;
   background-position: top;
@@ -99,8 +71,8 @@ body {
 
 .shadow {
   position: absolute;
-  width: 250vw;
-  height: 300vh;
+  width: 200vw;
+  height: 250vh;
   left: 50%;
   top: 50%;
   transform: translateX(-50%) translateY(-50%);
@@ -111,11 +83,3 @@ body {
   );
 }
 </style>
-
-<!-- const shadow = document.querySelector('.shadow');
-
-document.addEventListener('mousemove', (e) => {
-  let x = e.clientX - (document.documentElement.clientWidth * 1.5);
-  let y = e.clientY - (document.documentElement.clientHeight * 1.5);
-  shadow.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
-}) -->

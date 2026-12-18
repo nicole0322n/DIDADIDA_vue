@@ -116,14 +116,8 @@ export default {
   },
   watch: {
     "$route.query"(nVal, oVal) {
-      console.log("新的值", nVal.section);
-      console.log("舊的值", oVal.section);
-
-      // if (nVal.section !== "hide") {
-      //   this.showWave = true;
-      // } else {
-      //   this.showWave = false;
-      // }
+      // console.log("新的值", nVal.section);
+      // console.log("舊的值", oVal.section);
     },
   },
   computed: {

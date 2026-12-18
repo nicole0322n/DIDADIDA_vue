@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
-import product from "../views/product.vue";
 import visual from "../components/visualGame.vue";
 import helper from "../components/helper.vue";
 const routes = [
@@ -192,7 +191,8 @@ const routes = [
   {
     path: "/product",
     name: "product",
-    component: product,
+    component: () =>
+      import(/* webpackChunkName: "product" */ "../views/ProductView.vue"),
     meta: {
       title: "Products",
     },

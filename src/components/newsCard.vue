@@ -38,7 +38,7 @@
 </template>
 
 <script>
-import newsSelect from "../components/news_select.vue";
+import newsSelect from "./newsSelect.vue";
 export default {
   data() {
     return {
@@ -63,14 +63,14 @@ export default {
       const myJson = await response.json();
       this.news_content = myJson.filter((item) => item.news_state !== "0");
 
-      // 数据加载完成后进行筛选操作
+      // 數據加載完成後進行篩選操作
       this.filterNewsByTag(this.tagOption);
       this.filterNewsByTime(this.timeOption);
-      this.updatePage(1); // 触发一次分页更新，显示第一页的数据
+      this.updatePage(1); // 觸發一次分頁更新，顯示第一頁的數據
       window.addEventListener("resize", this.handleWindowSize);
       this.handleWindowSize();
     } catch (error) {
-      console.error("数据加载失败：", error);
+      console.error("newsError", error);
     }
   },
   components: {
@@ -90,7 +90,6 @@ export default {
     },
     updatePage(page) {
       this.currentPage = page;
-      console.log(this.currentPage);
       const startIdx = (this.currentPage - 1) * this.pageSize;
       const endIdx = startIdx + this.pageSize;
       this.displayedNews = this.filteredNews.slice(startIdx, endIdx);
@@ -150,7 +149,7 @@ export default {
       this.updatePage(1);
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     // 移除窗口宽度监听器，以防止内存泄漏
     window.removeEventListener("resize", this.handleWindowSize);
   },

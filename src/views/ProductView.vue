@@ -1,12 +1,12 @@
 <template>
   <div class="product_allCards">
-    <prod_card></prod_card>
+    <prodCard></prodCard>
   </div>
   <!-- card -->
 </template>
 
 <script>
-import prod_card from "../components/prod_card.vue";
+import prodCard from "../components/prodCard.vue";
 import login from "../components/login.vue";
 import footer1 from "../components/footer.vue";
 import header1 from "../components/header.vue";
@@ -24,7 +24,7 @@ export default {
     msg: String,
   },
   components: {
-    prod_card,
+    prodCard,
     footer1,
     login,
     header1,
@@ -33,14 +33,10 @@ export default {
   },
   watch: {
     "$route.query"(nVal, oVal) {
-      console.log(nVal.headerSection);
       const id = this.$route.query.headerSection;
-      console.log(id);
       if (!id) return;
       const el = document.getElementById(id);
-      console.log(el);
       const y = el.getBoundingClientRect().y;
-      console.log(y);
       window.scrollTo({
         top: y,
         behavior: "smooth",
@@ -56,16 +52,13 @@ export default {
     },
     handleClass(data) {
       this.chooseClass = data;
-      console.log(this.chooseClass);
     },
   },
   mounted() {
-    console.log(this.$route.query);
     const id = this.$route.query.article;
     if (!id) return;
     const el = document.getElementById(id);
     const y = el.getBoundingClientRect().y;
-    console.log(y);
     window.scrollTo({
       top: y,
       behavior: "smooth",
