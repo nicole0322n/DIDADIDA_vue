@@ -147,9 +147,9 @@ export default {
     "2.On-Site Purchase: You can also buy tickets at the aquarium's entrance.",
   "3.團體訪問：如果您是一個大型團體（例如學校、公司或旅行團），我們提供特別優惠和團體行程安排。請提前與我們的團體訪問部門聯繫，以獲取更多信息和價格。":
     "3.Group Visits: If you're part of a large group (such as a school, company, or tour group), we offer special discounts and group itinerary arrangements. Please contact our group visit department in advance for more information and pricing.",
-  "": "",
-  "": "",
-  "": "",
+  館內服務: "Facility Services",
+  "交通&周邊環境": "Transportation & Surroundings",
+  海洋體驗相關: "Ocean Experiences",
   "": "",
 
   //拉霸頁面
