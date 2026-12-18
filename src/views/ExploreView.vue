@@ -102,7 +102,6 @@
 
 <script>
 import Parallax from "parallax-js";
-import VueParallax from "vue-parallax";
 
 export default {
   data() {
@@ -635,10 +634,6 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener("scroll", this.scrollShow);
-  },
-  components: {
-    VueParallax,
-    Parallax,
   },
 };
 </script>
